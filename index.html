@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Builder - joey's web</title>
+    <link rel="icon" type="image/png" href="icône.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <h1 class="game-title" id="city-title" title="Cliquer sur la mairie pour modifier">🏙️ City Builder</h1>
+        <div class="stats-container">
+            <div class="stat-box">
+                <span class="stat-label">💰 Argent :</span>
+                <span id="money-display" class="stat-value money">0 €</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">👥 Population :</span>
+                <span id="population-display" class="stat-value population">0</span>
+            </div>
+        </div>
+        
+        <!-- Contrôles de zoom -->
+        <div class="zoom-controls">
+            <button id="zoom-out" class="zoom-button" title="Dézoomer">➖</button>
+            <span id="zoom-level" class="zoom-level">100%</span>
+            <button id="zoom-in" class="zoom-button" title="Zoomer">➕</button>
+            <button id="zoom-reset" class="zoom-button" title="Réinitialiser">🔄</button>
+        </div>
+        
+        <button id="reset-button" class="reset-button">🔄 Recommencer</button>
+        <div class="branding">joey's web</div>
+    </header>
+
+    <!-- Main container -->
+    <div class="container">
+        <!-- UI Panel -->
+        <aside class="ui-panel">
+            <h2 class="panel-title">📋 Panneau de contrôle</h2>
+            <p class="panel-info">
+                Bienvenue dans City Builder ! Construisez votre ville en plaçant des bâtiments adjacents aux routes.
+            </p>
+            
+            <div class="building-menu">
+                <h3 class="menu-title">🏠 Résidentiel</h3>
+                <button class="building-button active" data-building="house">
+                    🏠 Maison
+                </button>
+                <button class="building-button" data-building="apartment">
+                    🏘️ Immeuble
+                </button>
+                <button class="building-button" data-building="skyscraper">
+                    🏙️ Gratte-ciel
+                </button>
+                
+                <h3 class="menu-title">🏫 Services</h3>
+                <button class="building-button" data-building="school">
+                    🏫 École
+                </button>
+                <button class="building-button" data-building="hospital">
+                    🏥 Hôpital
+                </button>
+                <button class="building-button" data-building="park">
+                    🌳 Parc
+                </button>
+                
+                <h3 class="menu-title">🛒 Commerce</h3>
+                <button class="building-button" data-building="shop">
+                    🛒 Magasin
+                </button>
+                <button class="building-button" data-building="restaurant">
+                    🍴 Restaurant
+                </button>
+                <button class="building-button" data-building="mall">
+                    🏬 Centre Commercial
+                </button>
+                
+                <h3 class="menu-title">🏭 Industrie</h3>
+                <button class="building-button" data-building="factory">
+                    🏭 Usine
+                </button>
+                <button class="building-button" data-building="office">
+                    🏢 Bureau
+                </button>
+                <button class="building-button" data-building="powerplant">
+                    ⚡ Centrale Électrique
+                </button>
+            </div>
+            
+            <div class="info-section">
+                <h3 class="menu-title">ℹ️ Aide</h3>
+                <p class="help-text">
+                    <strong>Clic gauche :</strong> Construire un bâtiment<br>
+                    <strong>Clic droit :</strong> Améliorer (+1 niveau, max Niv 3)<br>
+                    <strong>Molette :</strong> Zoomer/Dézoomer
+                </p>
+                <p class="help-text">
+                    <strong>Règles :</strong><br>
+                    • Construire adjacent aux routes<br>
+                    • Les usines génèrent le plus d'argent<br>
+                    • Les gratte-ciels = max de population
+                </p>
+                <p class="help-text" style="border-left: 3px solid #4caf50;">
+                    💾 <strong>Sauvegarde automatique</strong><br>
+                    Votre progression est sauvegardée automatiquement toutes les 5 secondes et après chaque action.
+                </p>
+            </div>
+            
+            <div class="info-section">
+                <h3 class="menu-title">📊 Statistiques</h3>
+                <p class="help-text">
+                    <strong>Revenus (€/s par niveau) :</strong><br>
+                    • Maison : 1€/s<br>
+                    • Immeuble : 3€/s<br>
+                    • Gratte-ciel : 8€/s<br>
+                    • Magasin : 5€/s<br>
+                    • Restaurant : 7€/s<br>
+                    • Usine : 10€/s<br>
+                    • Bureau : 12€/s<br>
+                    • Centre Commercial : 15€/s<br>
+                    • Centrale Électrique : 20€/s
+                </p>
+                <p class="help-text">
+                    <strong>Population (par niveau) :</strong><br>
+                    • Maison : 3 hab<br>
+                    • Immeuble : 15 hab<br>
+                    • Gratte-ciel : 50 hab<br>
+                    • École : 8 hab<br>
+                    • Hôpital : 10 hab<br>
+                    • Parc : 2 hab
+                </p>
+            </div>
+            
+            <div class="expansion-section">
+                <h3 class="menu-title">🗺️ Agrandissement</h3>
+                <p class="expand-info" id="expand-info">Taille actuelle : 5x5</p>
+                <button class="expand-button" id="expand-button">
+                    🗺️ Agrandir (100 €)
+                </button>
+                <p class="help-text">
+                    Déverrouillez de nouvelles zones pour construire plus de bâtiments !
+                </p>
+            </div>
+        </aside>
+
+        <!-- Map container -->
+        <main class="map-container">
+            <div id="game-map" class="game-map"></div>
+        </main>
+    </div>
+
+    <!-- Scripts - ORDRE TRÈS IMPORTANT -->
+    <script src="config.js"></script>
+    <script src="buildings.js"></script>
+    <script src="map.js"></script>
+    <script src="save.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
